@@ -1,0 +1,42 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+!secrets/.gitkeep
+*.key
+*.pem
+*.crt
+*.p12
+
+# Go build output
+bin/
+dist/
+/bilan-module-07
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+go.work
+go.work.sum
+
+# Container and local runtime data
+docker-compose.override.yml
+data/
+mongo-data/
+*.log
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
