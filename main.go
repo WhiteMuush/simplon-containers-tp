@@ -70,7 +70,9 @@ func main() {
 		rootHandler(c, collection)
 	})
 
-	r.GET("/healthz", healthHandler)
+	r.GET("/healthz", func(c *gin.Context) {
+		healthHandler(c, client)
+	})
 
 	r.GET("/logs", func(c *gin.Context) {
 		logsHandler(c, collection)
