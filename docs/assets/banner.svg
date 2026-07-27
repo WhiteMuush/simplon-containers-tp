@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="Golang and MongoDB containerized microservice, with the Go logo on the left and the MongoDB logo on the right">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1620"/>
+      <stop offset="55%" stop-color="#131b27"/>
+      <stop offset="100%" stop-color="#0f1620"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#00ADD8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#00ADD8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#00ED64" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#00ED64" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4d" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2c3a4d" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#2c3a4d" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .t { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="260" rx="20" fill="url(#bg)"/>
+  <circle cx="150" cy="130" r="180" fill="url(#glowL)"/>
+  <circle cx="860" cy="130" r="180" fill="url(#glowR)"/>
+
+  <!-- Left logo: Go -->
+  <g transform="translate(150, 130)">
+    <g stroke="#00ADD8" stroke-width="6" stroke-linecap="round">
+      <line x1="-92" y1="-16" x2="-48" y2="-16" opacity="0.35"/>
+      <line x1="-82" y1="0"   x2="-48" y2="0"   opacity="0.6"/>
+      <line x1="-92" y1="16"  x2="-48" y2="16"  opacity="0.35"/>
+    </g>
+    <text class="t" x="-32" y="22" font-size="64" font-weight="700" fill="#00ADD8" letter-spacing="-2">Go</text>
+    <text class="m" x="-4" y="62" font-size="12" fill="#6b7a8d" text-anchor="middle">1.26.4</text>
+  </g>
+
+  <line x1="300" y1="66" x2="300" y2="194" stroke="url(#rule)" stroke-width="1"/>
+
+  <!-- Center block -->
+  <text class="m" x="500" y="84" font-size="12" fill="#00ED64" letter-spacing="3.5" text-anchor="middle">SIMPLON // MODULE 07</text>
+  <text class="t" x="500" y="128" font-size="38" font-weight="700" fill="#e8edf4" text-anchor="middle">Golang &amp; MongoDB</text>
+  <text class="t" x="500" y="158" font-size="16" fill="#8b98a9" text-anchor="middle">containerized microservice</text>
+
+  <g class="m" font-size="12">
+    <rect x="368" y="180" width="76"  height="26" rx="13" fill="#1a2330" stroke="#2c3a4d"/>
+    <text x="406" y="197" fill="#2496ED" text-anchor="middle">Docker</text>
+    <rect x="454" y="180" width="50"  height="26" rx="13" fill="#1a2330" stroke="#2c3a4d"/>
+    <text x="479" y="197" fill="#9fb0c4" text-anchor="middle">Gin</text>
+    <rect x="514" y="180" width="118" height="26" rx="13" fill="#1a2330" stroke="#2c3a4d"/>
+    <text x="573" y="197" fill="#9fb0c4" text-anchor="middle">private network</text>
+  </g>
+
+  <line x1="700" y1="66" x2="700" y2="194" stroke="url(#rule)" stroke-width="1"/>
+
+  <!-- Right logo: MongoDB -->
+  <g transform="translate(860, 124)">
+    <g transform="scale(1.45)">
+      <path d="M0-34C11-19 16-6 16 4c0 14-8 24-16 30-8-6-16-16-16-30 0-10 5-23 16-38z" fill="#00ED64"/>
+      <path d="M0-30V34" stroke="#0f1620" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <text class="m" x="0" y="82" font-size="12" fill="#6b7a8d" text-anchor="middle">7.0</text>
+  </g>
+</svg>

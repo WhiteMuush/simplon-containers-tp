@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Architecture diagram: the client reaches the Go app through a published port, the app reaches MongoDB over a private bridge network, and MongoDB stores its data in a named volume">
+  <defs>
+    <style>
+      .t  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .m  { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, monospace; }
+      .lbl{ font-size: 12px; fill: #8b98a9; }
+      .ttl{ font-size: 15px; font-weight: 700; fill: #e8edf4; }
+      .sub{ font-size: 12px; fill: #8b98a9; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7a8d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="470" rx="18" fill="#0f1620"/>
+
+  <!-- Host -->
+  <rect x="28" y="52" width="844" height="386" rx="14" fill="#131a24" stroke="#2c3a4d" stroke-dasharray="6 5"/>
+  <text class="m" x="46" y="42" font-size="13" fill="#6b7a8d">Host machine</text>
+
+  <!-- Client -->
+  <rect x="56" y="150" width="150" height="86" rx="12" fill="#1d2735" stroke="#3a4a60"/>
+  <text class="t ttl" x="131" y="186" text-anchor="middle">Client</text>
+  <text class="m sub" x="131" y="208" text-anchor="middle">curl / browser</text>
+
+  <!-- Docker network -->
+  <rect x="266" y="96" width="578" height="304" rx="14" fill="#141d2a" stroke="#00ADD8" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+  <text class="m" x="286" y="88" font-size="13" fill="#00ADD8">docker network: app-net (bridge, private)</text>
+
+  <!-- App container -->
+  <rect x="300" y="150" width="204" height="112" rx="12" fill="#1d2735" stroke="#00ADD8" stroke-opacity="0.8"/>
+  <text class="t ttl" x="402" y="182" text-anchor="middle">app</text>
+  <text class="m sub" x="402" y="204" text-anchor="middle">Go + Gin</text>
+  <text class="m" x="402" y="226" font-size="12" fill="#00ADD8" text-anchor="middle">listens :8080</text>
+  <text class="m sub" x="402" y="246" text-anchor="middle">stateless</text>
+
+  <!-- Mongo container -->
+  <rect x="606" y="150" width="204" height="112" rx="12" fill="#1d2735" stroke="#00ED64" stroke-opacity="0.8"/>
+  <text class="t ttl" x="708" y="182" text-anchor="middle">mongo</text>
+  <text class="m sub" x="708" y="204" text-anchor="middle">mongo:7.0</text>
+  <text class="m" x="708" y="226" font-size="12" fill="#00ED64" text-anchor="middle">listens :27017</text>
+  <text class="m sub" x="708" y="246" text-anchor="middle">no published port</text>
+
+  <!-- Volume -->
+  <g transform="translate(708, 330)">
+    <ellipse cx="0" cy="-26" rx="62" ry="13" fill="#1d2735" stroke="#00ED64" stroke-opacity="0.6"/>
+    <path d="M-62-26v42c0 7 28 13 62 13s62-6 62-13v-42" fill="#1d2735" stroke="#00ED64" stroke-opacity="0.6"/>
+    <text class="m" x="0" y="4" font-size="12" fill="#e8edf4" text-anchor="middle">mongo-data</text>
+    <text class="m" x="0" y="22" font-size="11" fill="#8b98a9" text-anchor="middle">named volume</text>
+  </g>
+
+  <!-- Client to app -->
+  <line x1="206" y1="193" x2="298" y2="193" stroke="#6b7a8d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="m" x="252" y="180" font-size="11" fill="#9fb0c4" text-anchor="middle">8080</text>
+  <text class="m" x="252" y="222" font-size="10" fill="#6b7a8d" text-anchor="middle">published</text>
+
+  <!-- App to mongo -->
+  <line x1="506" y1="206" x2="602" y2="206" stroke="#6b7a8d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="m" x="554" y="193" font-size="11" fill="#9fb0c4" text-anchor="middle">27017</text>
+  <text class="m" x="554" y="235" font-size="10" fill="#6b7a8d" text-anchor="middle">internal only</text>
+
+  <!-- Mongo to volume -->
+  <line x1="708" y1="264" x2="708" y2="300" stroke="#6b7a8d" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Footnote -->
+  <text class="m" x="300" y="382" font-size="11" fill="#6b7a8d">Credentials injected as a secret file, never baked into the image.</text>
+  <text class="m" x="56" y="418" font-size="11" fill="#6b7a8d">Data survives a container rebuild or a host reboot: it lives in the volume, not in the container layer.</text>
+</svg>
