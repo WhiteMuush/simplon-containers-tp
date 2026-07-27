@@ -1,6 +1,7 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="simplon-containers-tp" width="100%">
-</p>
+<h1 align="center">
+  <img src="https://cdn.simpleicons.org/Docker" height="28" alt="Docker" align="center"/> Docker containers w/ MongoDB <img src="https://cdn.simpleicons.org/mongoDB" height="28" alt="MongoDB" align="center"/>
+</h1>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26.4">
@@ -51,20 +52,16 @@ Requirements: Docker with the Compose plugin, and Go 1.26+ only if you want to r
 ```bash
 git clone git@gitlab.com:WhiteMuush/simplon-containers-tp.git
 cd simplon-containers-tp
+cp .env.example .env          # then edit the credentials in .env
 ```
 
-> **Work in progress.** The container stack (Dockerfile, Compose file, Makefile) is not written yet, so there is no one command boot at the moment. Until then, the app runs against a throwaway MongoDB:
->
-> ```bash
-> docker run -d --name mongo-dev -p 27017:27017 \
->   -e MONGO_INITDB_ROOT_USERNAME=app \
->   -e MONGO_INITDB_ROOT_PASSWORD=devpassword \
->   mongo:7.0
->
-> MONGODB_HOST=localhost MONGODB_PORT=27017 \
-> MONGODB_USER=app MONGODB_PASSWORD=devpassword \
-> go run .
-> ```
+Boot the whole stack (app + MongoDB) with one command:
+
+```bash
+docker compose up -d          # start in the background
+docker compose logs -f api    # follow the app logs
+docker compose down           # stop, data survives in the mongo-data volume
+```
 
 Then check it answers:
 
@@ -72,6 +69,37 @@ Then check it answers:
 curl localhost:8080/healthz   # {"status":"healthy"}
 curl localhost:8080/          # inserts one document
 curl localhost:8080/logs      # reads them all back
+```
+
+### Updating
+
+After changing the Go code, rebuild and redeploy the API only. Compose keeps MongoDB and its volume untouched, so no data is lost:
+
+```bash
+docker compose up -d --build api
+```
+
+Build the image by hand (without starting anything), for example to tag a release:
+
+```bash
+docker build -t sct-api:dev .
+# or pin a version, which is what compose reads from APP_VERSION
+APP_VERSION=1.0.0 docker compose build api
+```
+
+### Running outside a container
+
+Only needs Go 1.26+. Point it at a throwaway MongoDB:
+
+```bash
+docker run -d --name mongo-dev -p 27017:27017 \
+  -e MONGO_INITDB_ROOT_USERNAME=app \
+  -e MONGO_INITDB_ROOT_PASSWORD=devpassword \
+  mongo:7.0
+
+MONGODB_HOST=localhost MONGODB_PORT=27017 \
+MONGODB_USER=app MONGODB_PASSWORD=devpassword \
+go run .
 ```
 
 ## Project layout
@@ -85,16 +113,6 @@ curl localhost:8080/logs      # reads them all back
 │   └── assets/        # diagrams
 └── .gitignore         # keeps .env and secrets out of git
 ```
-
-## Brief checklist
-
-- [ ] Application containerized
-- [ ] MongoDB 7.0 containerized
-- [ ] Containers talking over a private network
-- [ ] Data persisted across restarts and updates
-- [ ] One command update and redeploy
-- [x] No secret in cleartext in the repository
-- [x] `main` protected, changes land through merge requests
 
 ## Notes
 
